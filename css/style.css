@@ -226,3 +226,21 @@ pre.art { font-family: ui-monospace, Consolas, monospace; background: var(--surf
 .fade-in { animation: fade .25s ease; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media print { .topbar, .fab, .tabs, .toc, .footer { display: none; } }
+
+/* ---------- past-paper image questions ---------- */
+.qimg { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.qimg img { display: block; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+[data-theme="dark"] .qimg img { filter: invert(.88) hue-rotate(180deg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .qimg img { filter: invert(.88) hue-rotate(180deg); } }
+.opts-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.opts-row .opt { justify-content: center; }
+.credit { margin-top: 8px; font-size: .72rem; color: var(--muted); }
+.oldnote { background: #fff6e0; color: #6b4a00; border: 1px solid #f0d48a; border-radius: 8px; padding: 8px 12px; font-size: .85rem; margin-bottom: 8px; }
+[data-theme="dark"] .oldnote { background: #3a2f12; color: #f3d98f; border-color: #5c4a1a; }
+.sq details { margin: 8px 0; }
+.sq summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.mswrap summary { color: var(--good); }
+.qimg.ms img { border-color: var(--good); }
+.selfmark { align-items: center; gap: 12px; font-size: .9rem; }
+.filters { margin-bottom: 12px; }
+.sq .pill { text-decoration: none; }
