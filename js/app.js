@@ -86,6 +86,11 @@
     app.classList.remove('fade-in'); void app.offsetWidth; app.classList.add('fade-in');
   }
   window.addEventListener('hashchange', route);
+  // a link to the page already in the address bar fires no hashchange: re-render anyway
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#/"]');
+    if (a && a.getAttribute('href') === location.hash && !a.hasAttribute('data-s')) { e.preventDefault(); route(); }
+  });
 
   /* ---------- home ---------- */
   function renderHome() {
@@ -157,7 +162,7 @@
       const d = store.get('done', {}); d[cb.dataset.done] = cb.checked; store.set('done', d);
       $(`.toc a[data-s="${cb.dataset.done}"] .done`, body).textContent = cb.checked ? '✓' : '';
     });
-    $$('.toc a', body).forEach(a => a.onclick = e => { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); $('#sec-' + CSS.escape(a.dataset.s)).scrollIntoView(); });
+    $$('.toc a[data-s]', body).forEach(a => a.onclick = e => { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); $('#sec-' + CSS.escape(a.dataset.s)).scrollIntoView(); });
     window.initWidgets(body);
     if (anchor) setTimeout(() => { const el = document.getElementById('sec-' + anchor); if (el) el.scrollIntoView(); }, 50);
   }
